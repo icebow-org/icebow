@@ -1,0 +1,16 @@
+[package]
+name = "icebow-planner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-trait = { workspace = true }
+datafusion = { workspace = true }
+datafusion_iceberg = { workspace = true }
+iceberg-rust = { workspace = true }
+itertools = { workspace = true }
+regex = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+iceberg-sql-catalog = { version = "0.9" }

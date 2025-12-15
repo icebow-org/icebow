@@ -4,7 +4,7 @@ resolver = "2"
 
 members = [
     "icebow", "icebow-sql", "icebow-glue"
-]
+, "icebow-planner"]
 
 [workspace.dependencies]
 openssl = { version = "0.10", features = ["vendored"] }
@@ -14,8 +14,10 @@ datafusion-cli = { version = "50" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 object_store = { version = "0.12", features = ["aws", "gcp"] }
 iceberg-rust = { version = "0.9" }
+itertools = "0.14.0"
 datafusion_iceberg = { version = "0.9" }
 async-trait = "0.1"
+regex = "1.11.1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
