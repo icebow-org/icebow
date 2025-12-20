@@ -3,6 +3,7 @@ use aws_config::BehaviorVersion;
 use clap::Parser;
 use credentials::AwsCredentialProvider;
 use iceberg_rust::{error::Error, object_store::ObjectStoreBuilder};
+use icebow_planner::transform_icebow_plan;
 use std::sync::Arc;
 
 use datafusion::{
@@ -19,7 +20,6 @@ use datafusion_cli::{
     cli_context::CliSessionContext,
     object_storage::{AwsOptions, GcpOptions},
 };
-use datafusion_iceberg::planner::iceberg_transform;
 use object_store::{aws::AmazonS3Builder, local::LocalFileSystem, memory::InMemory, ObjectStore};
 
 pub mod credentials;
@@ -85,7 +85,7 @@ impl CliSessionContext for IcebergContext {
     }
 
     async fn execute_logical_plan(&self, plan: LogicalPlan) -> Result<DataFrame, DataFusionError> {
-        let plan = plan.transform(iceberg_transform).data()?;
+        let plan = plan.transform(transform_icebow_plan).data()?;
         self.0.execute_logical_plan(plan).await
     }
 }
