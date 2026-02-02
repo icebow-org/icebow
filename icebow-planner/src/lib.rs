@@ -14,6 +14,12 @@ use datafusion_iceberg::planner::{
     DropIcebergTable, IcebergExtensionPlanner,
 };
 
+use crate::extension_planner::IcebowExtensionPlanner;
+
+pub(crate) mod extension_planner;
+pub(crate) mod logical_plan;
+pub(crate) mod physical_plan;
+
 pub struct IcebowQueryPlanner(DefaultPhysicalPlanner);
 
 impl Debug for IcebowQueryPlanner {
@@ -32,6 +38,7 @@ impl IcebowQueryPlanner {
     pub fn new() -> Self {
         IcebowQueryPlanner(DefaultPhysicalPlanner::with_extension_planners(vec![
             Arc::new(IcebergExtensionPlanner {}),
+            Arc::new(IcebowExtensionPlanner {}),
         ]))
     }
 }
